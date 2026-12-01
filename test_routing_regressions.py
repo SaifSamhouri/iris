@@ -79,7 +79,7 @@ def _install_runtime_stubs():
     _stub_module("daily_context", record_conversation=lambda *_args, **_kwargs: None)
     _stub_module("interaction_context", last_used_computer_control_tool=lambda *_args, **_kwargs: False, record_tool_turn=lambda *_args, **_kwargs: None)
     _stub_module("legacy_runtime", build_messages=lambda *_args, **_kwargs: [], finalize_chat=lambda *_args, **_kwargs: None, chat=lambda *_args, **_kwargs: "", chat_stream=lambda *_args, **_kwargs: iter(()))
-    _stub_module("llm_client", _DSML_BLOCK_RE=re.compile(""), _stream_with_fallback=lambda *_args, **_kwargs: iter(()), call_deepseek=lambda *_args, **_kwargs: {}, call_with_fallback=lambda *_args, **_kwargs: {}, call_with_tools=lambda *_args, **_kwargs: {"tool_calls": [], "provider": "stub"})
+    _stub_module("llm_client", _DSML_BLOCK_RE=re.compile(""), _stream_with_fallback=lambda *_args, **_kwargs: iter(()), call_claude_reasoning=lambda *_args, **_kwargs: None, call_deepseek=lambda *_args, **_kwargs: {}, call_with_fast_fallback=lambda *_args, **_kwargs: {}, call_with_fallback=lambda *_args, **_kwargs: {}, call_with_tools=lambda *_args, **_kwargs: {"tool_calls": [], "provider": "stub"})
     _stub_module("logging_utils", configure_logging=lambda: None)
     _stub_module("memory", add_rule=lambda *_args, **_kwargs: None, cleanup_old_memories=lambda *_args, **_kwargs: None, load_recent_context=lambda *_args, **_kwargs: "", retrieve_memory=lambda *_args, **_kwargs: "", save_memory=lambda *_args, **_kwargs: None)
     _stub_module("oauth_manager", oauth_action=lambda *_args, **_kwargs: None)
