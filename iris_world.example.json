@@ -1,0 +1,22 @@
+{
+  "contacts": {
+    "mom": "Mom",
+    "alex": "Alex Smith"
+  },
+  "defaults": {
+    "browser": "Google Chrome",
+    "calendar": "Home",
+    "reminders_list": "Reminders",
+    "home_city": "Your City, State"
+  },
+  "about": {
+    "name": "Your Name",
+    "school": "",
+    "major": "",
+    "wake_time": "8:00 AM",
+    "routine": ""
+  },
+  "home": {
+    "room": "bedroom"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "frontend",
+  "main": "electron.cjs",
+  "version": "1.0.0",
+  "description": "Iris Personal AI",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "electron": "electron .",
+    "electron:dev": "concurrently \"npm run dev\" \"wait-on http://localhost:3000 && electron .\"",
+    "dist": "npm run build && electron-builder --mac",
+    "dist:dir": "npm run build && electron-builder --mac --dir"
+  },
+  "keywords": [],
+  "author": "Saif Samhouri",
+  "license": "ISC",
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "framer-motion": "^12.38.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "three": "^0.183.2",
+    "vite": "^8.0.3"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^41.1.1",
+    "electron-builder": "^26.8.1",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.saif.iris",
+    "productName": "Iris",
+    "mac": {
+      "identity": null,
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Iris needs microphone access for voice commands."
+      }
+    },
+    "files": [
+      "dist/**/*",
+      "electron.cjs"
+    ],
+    "extraResources": [],
+    "directories": {
+      "output": "dist-app",
+      "buildResources": "build"
+    },
+    "asar": true
+  }
+}

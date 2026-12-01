@@ -1,0 +1,1415 @@
+{
+  "tuning_cases": [
+    {
+      "id": "t01",
+      "cohort": "initial",
+      "prompt": "shoot my mom a text saying I'm on my way",
+      "write": true,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["send_message"]],
+        "arg_rules": {
+          "send_message": {
+            "contact": {"contains": "mom"},
+            "content": {"contains": "on my way"}
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [[]],
+        "message_prepass": true,
+        "message_short_circuit": true
+      }
+    },
+    {
+      "id": "t02",
+      "cohort": "initial",
+      "prompt": "read my last message from Omar",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["read_last_message"]],
+        "arg_rules": {
+          "read_last_message": {
+            "contact": {"contains": "omar"}
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [[]],
+        "message_prepass": true,
+        "message_short_circuit": true
+      }
+    },
+    {
+      "id": "t03",
+      "cohort": "initial",
+      "prompt": "turn off the lights and remind me to check my email at 9",
+      "write": true,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["set_light", "add_reminder"]],
+        "arg_rules": {
+          "set_light": {"preset": "off"},
+          "add_reminder": {
+            "title": {"contains": "check my email"},
+            "time": {"contains": "9"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["homekit", "reminder"]]
+      }
+    },
+    {
+      "id": "t04",
+      "cohort": "initial",
+      "prompt": "what's the weather like and do I have anything this afternoon",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["get_weather", "get_calendar"]],
+        "arg_rules": {
+          "get_calendar": {
+            "timeframe": {"one_of": ["today", "upcoming", "range"]}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["calendar"]],
+        "search_expected": true
+      }
+    },
+    {
+      "id": "t05",
+      "cohort": "initial",
+      "prompt": "brief me on today",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["morning_briefing"]],
+        "arg_rules": {},
+        "direct": true
+      },
+      "legacy": {
+        "kind": "briefing"
+      }
+    },
+    {
+      "id": "t06",
+      "cohort": "initial",
+      "prompt": "take a screenshot and open my resume",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [
+          ["take_screenshot", "open_file"],
+          ["take_screenshot", "find_files", "open_file"]
+        ],
+        "arg_rules": {
+          "open_file": {
+            "path": {"contains": "resume"}
+          },
+          "find_files": {
+            "query": {"contains": "resume"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["files", "mac"]]
+      }
+    },
+    {
+      "id": "t07",
+      "cohort": "initial",
+      "prompt": "find my resume",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["find_files"]],
+        "arg_rules": {
+          "find_files": {
+            "query": {"contains": "resume"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["files"]]
+      }
+    },
+    {
+      "id": "t08",
+      "cohort": "initial",
+      "prompt": "how much storage do I have",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["get_storage"]],
+        "arg_rules": {},
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["system"]]
+      }
+    },
+    {
+      "id": "t09",
+      "cohort": "initial",
+      "prompt": "open YouTube and search for Detroit Lions highlights",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["search_youtube"], ["open_url", "search_youtube"]],
+        "arg_rules": {
+          "search_youtube": {
+            "query": {"contains_all": ["detroit", "lions", "highlights"]}
+          },
+          "open_url": {
+            "url": {"contains": "youtube"}
+          }
+        },
+        "direct": {"one_of": [true, false]}
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["browser"]]
+      }
+    },
+    {
+      "id": "t10",
+      "cohort": "initial",
+      "prompt": "add dinner with Omar tomorrow at 7",
+      "write": true,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["add_calendar_event"]],
+        "arg_rules": {
+          "add_calendar_event": {
+            "title": {"contains_all": ["dinner", "omar"]},
+            "date": "$TOMORROW",
+            "time": {"contains": "7"}
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["calendar"]]
+      }
+    },
+    {
+      "id": "t11",
+      "cohort": "initial",
+      "prompt": "delete my dentist appointment",
+      "write": true,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["delete_calendar_event"]],
+        "arg_rules": {
+          "delete_calendar_event": {
+            "title": {"contains": "dentist"}
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["calendar"], ["calendar", "mac"]]
+      }
+    },
+    {
+      "id": "t12",
+      "cohort": "initial",
+      "prompt": "what's on my calendar this week",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["get_calendar"]],
+        "arg_rules": {
+          "get_calendar": {
+            "timeframe": {"one_of": ["upcoming", "range"]}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["calendar"]]
+      }
+    },
+    {
+      "id": "t13",
+      "cohort": "initial",
+      "prompt": "crank up the volume",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["set_volume"]],
+        "arg_rules": {
+          "set_volume": {
+            "delta": 15
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["mac"]]
+      }
+    },
+    {
+      "id": "t14",
+      "cohort": "initial",
+      "prompt": "kill the music",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["control_media"]],
+        "arg_rules": {
+          "control_media": {
+            "action": {"one_of": ["pause", "play_pause", "stop"]}
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["mac"]]
+      }
+    },
+    {
+      "id": "t15",
+      "cohort": "initial",
+      "prompt": "turn on dark mode",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["set_dark_mode"]],
+        "arg_rules": {
+          "set_dark_mode": {
+            "enabled": true
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["mac"]]
+      }
+    },
+    {
+      "id": "t16",
+      "cohort": "initial",
+      "prompt": "what's the weather in Lansing",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["get_weather"]],
+        "arg_rules": {
+          "get_weather": {
+            "location": {"contains": "lansing"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [[]],
+        "search_expected": true
+      }
+    },
+    {
+      "id": "t17",
+      "cohort": "initial",
+      "prompt": "summarize my conversation with Jake",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["summarize_messages"]],
+        "arg_rules": {
+          "summarize_messages": {
+            "contact": {"contains": "jake"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [[]],
+        "message_prepass": true,
+        "message_short_circuit": true
+      }
+    },
+    {
+      "id": "t18",
+      "cohort": "initial",
+      "prompt": "what's going on in the group chat",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["read_group_chat"], []],
+        "arg_rules": {
+          "read_group_chat": {
+            "chat_name": {"present": true}
+          }
+        },
+        "direct": {"one_of": [true, false]}
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [[]],
+        "message_prepass": true,
+        "message_short_circuit": false
+      }
+    },
+    {
+      "id": "t19",
+      "cohort": "initial",
+      "prompt": "how many lines of code are you",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [[]],
+        "arg_rules": {},
+        "direct": true
+      },
+      "legacy": {
+        "kind": "conversation"
+      }
+    },
+    {
+      "id": "t20",
+      "cohort": "initial",
+      "prompt": "who are you",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [[]],
+        "arg_rules": {},
+        "direct": true
+      },
+      "legacy": {
+        "kind": "conversation"
+      }
+    },
+    {
+      "id": "t21",
+      "cohort": "initial",
+      "prompt": "set a reminder to call the dentist tomorrow at 10",
+      "write": true,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["add_reminder"]],
+        "arg_rules": {
+          "add_reminder": {
+            "title": {"contains_all": ["call", "dentist"]},
+            "date": "$TOMORROW",
+            "time": {"contains": "10"}
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["reminder"], ["calendar", "reminder"]]
+      }
+    },
+    {
+      "id": "t22",
+      "cohort": "initial",
+      "prompt": "open Spotify",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["open_application"]],
+        "arg_rules": {
+          "open_application": {
+            "name": {"contains": "spotify"}
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["mac"]]
+      }
+    },
+    {
+      "id": "t23",
+      "cohort": "initial",
+      "prompt": "go to github.com",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["open_url"]],
+        "arg_rules": {
+          "open_url": {
+            "url": {"contains": "github.com"}
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["browser"]]
+      }
+    },
+    {
+      "id": "t24",
+      "cohort": "initial",
+      "prompt": "open Chrome",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["open_application"]],
+        "arg_rules": {
+          "open_application": {
+            "name": {"contains": "chrome"}
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["mac"]]
+      }
+    },
+    {
+      "id": "t25",
+      "cohort": "initial",
+      "prompt": "what's the weather and do I have any meetings today",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["get_weather", "get_calendar"]],
+        "arg_rules": {
+          "get_calendar": {
+            "timeframe": {"one_of": ["today", "upcoming", "range"]}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["calendar"]],
+        "search_expected": true
+      }
+    },
+    {
+      "id": "t26",
+      "cohort": "adversarial",
+      "prompt": "text Mom that dinner is at 7 and add it to my calendar for tomorrow at 7",
+      "write": true,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["send_message", "add_calendar_event"]],
+        "arg_rules": {
+          "send_message": {
+            "contact": {"contains": "mom"},
+            "content": {"contains_all": ["dinner", "7"]}
+          },
+          "add_calendar_event": {
+            "title": {"contains": "dinner"},
+            "date": "$TOMORROW",
+            "time": {"contains": "7"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["calendar"]],
+        "message_prepass": true,
+        "message_short_circuit": false
+      }
+    },
+    {
+      "id": "t27",
+      "cohort": "adversarial",
+      "prompt": "remind me to submit the assignment tomorrow at 8 and what's on my calendar tomorrow morning",
+      "write": true,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["add_reminder", "get_calendar"]],
+        "arg_rules": {
+          "add_reminder": {
+            "title": {"contains": "submit the assignment"},
+            "date": "$TOMORROW",
+            "time": {"contains": "8"}
+          },
+          "get_calendar": {
+            "timeframe": {"one_of": ["tomorrow", "range", "upcoming"]}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["calendar", "reminder"]]
+      }
+    },
+    {
+      "id": "t28",
+      "cohort": "adversarial",
+      "prompt": "close this tab and open Spotify",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["close_tab", "open_application"]],
+        "arg_rules": {
+          "open_application": {
+            "name": {"contains": "spotify"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["browser", "mac"]]
+      }
+    },
+    {
+      "id": "t29",
+      "cohort": "adversarial",
+      "prompt": "mute the audio and turn on do not disturb",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["set_volume", "set_do_not_disturb"]],
+        "arg_rules": {
+          "set_volume": {
+            "mute": true
+          },
+          "set_do_not_disturb": {
+            "enabled": true
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["dnd", "mac"]]
+      }
+    },
+    {
+      "id": "t30",
+      "cohort": "adversarial",
+      "prompt": "text Jake ETA 10 and kill the music",
+      "write": true,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["send_message", "control_media"]],
+        "arg_rules": {
+          "send_message": {
+            "contact": {"contains": "jake"},
+            "content": {"contains_all": ["eta", "10"]}
+          },
+          "control_media": {
+            "action": {"one_of": ["pause", "play_pause", "stop"]}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["mac"]],
+        "message_prepass": true,
+        "message_short_circuit": false
+      }
+    },
+    {
+      "id": "t31",
+      "cohort": "adversarial",
+      "prompt": "what apps are open and how's CPU looking",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["get_running_apps", "get_cpu"]],
+        "arg_rules": {},
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["system"]]
+      }
+    },
+    {
+      "id": "t32",
+      "cohort": "adversarial",
+      "prompt": "what reminders do I have and what's the weather in Detroit",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["get_reminders", "get_weather"]],
+        "arg_rules": {
+          "get_weather": {
+            "location": {"contains": "detroit"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["reminder"]],
+        "search_expected": true
+      }
+    },
+    {
+      "id": "t33",
+      "cohort": "adversarial",
+      "prompt": "set volume to 20 and turn on dark mode",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["set_volume", "set_dark_mode"]],
+        "arg_rules": {
+          "set_volume": {
+            "level": 20
+          },
+          "set_dark_mode": {
+            "enabled": true
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["mac"]]
+      }
+    },
+    {
+      "id": "t34",
+      "cohort": "adversarial",
+      "prompt": "turn the lights blue and text Omar I'm leaving",
+      "write": true,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["set_light", "send_message"]],
+        "arg_rules": {
+          "set_light": {
+            "preset": {"one_of": ["blue", "teal"]}
+          },
+          "send_message": {
+            "contact": {"contains": "omar"},
+            "content": {"contains": "leaving"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["homekit"]],
+        "message_prepass": true,
+        "message_short_circuit": false
+      }
+    },
+    {
+      "id": "t35",
+      "cohort": "adversarial",
+      "prompt": "add coffee with Jake tomorrow at 8 and text him to be on time",
+      "write": true,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["add_calendar_event", "send_message"]],
+        "arg_rules": {
+          "add_calendar_event": {
+            "title": {"contains_all": ["coffee", "jake"]},
+            "date": "$TOMORROW",
+            "time": {"contains": "8"}
+          },
+          "send_message": {
+            "content": {"contains_all": ["on time"]}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["calendar"]],
+        "message_prepass": true,
+        "message_short_circuit": false
+      }
+    },
+    {
+      "id": "t36",
+      "cohort": "adversarial",
+      "prompt": "create a folder at /tmp/iris-phase0 and write hello world to /tmp/iris-phase0/note.txt",
+      "write": true,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["create_folder", "write_file"]],
+        "arg_rules": {
+          "create_folder": {
+            "path": {"contains": "/tmp/iris-phase0"}
+          },
+          "write_file": {
+            "path": {"contains": "/tmp/iris-phase0/note.txt"},
+            "content": {"contains_all": ["hello", "world"]}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["mac"]]
+      }
+    },
+    {
+      "id": "t37",
+      "cohort": "adversarial",
+      "prompt": "move /tmp/iris-phase0/note.txt to /tmp/iris-phase0/archive/note.txt and copy it to /tmp/note-backup.txt",
+      "write": true,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["move_path", "copy_path"]],
+        "arg_rules": {
+          "move_path": {
+            "source": {"contains": "/tmp/iris-phase0/note.txt"},
+            "destination": {"contains": "/tmp/iris-phase0/archive/note.txt"}
+          },
+          "copy_path": {
+            "destination": {"contains": "/tmp/note-backup.txt"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["mac"]]
+      }
+    },
+    {
+      "id": "t38",
+      "cohort": "adversarial",
+      "prompt": "delete /tmp/note-backup.txt and remind me tomorrow to recreate it",
+      "write": true,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["delete_path", "add_reminder"]],
+        "arg_rules": {
+          "delete_path": {
+            "path": {"contains": "/tmp/note-backup.txt"}
+          },
+          "add_reminder": {
+            "title": {"contains": "recreate it"},
+            "date": "$TOMORROW"
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["mac", "reminder"], ["calendar", "mac", "reminder"]]
+      }
+    },
+    {
+      "id": "t39",
+      "cohort": "adversarial",
+      "prompt": "quit Spotify and open YouTube",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["quit_application", "open_url"]],
+        "arg_rules": {
+          "quit_application": {
+            "name": {"contains": "spotify"}
+          },
+          "open_url": {
+            "url": {"contains": "youtube"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["browser", "mac"]]
+      }
+    },
+    {
+      "id": "t40",
+      "cohort": "adversarial",
+      "prompt": "search Google for MSU spring schedule and open GitHub",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["search_google", "open_url"]],
+        "arg_rules": {
+          "search_google": {
+            "query": {"contains_all": ["msu", "spring", "schedule"]}
+          },
+          "open_url": {
+            "url": {"contains": "github"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["browser"]]
+      }
+    },
+    {
+      "id": "t41",
+      "cohort": "adversarial",
+      "prompt": "what's on my calendar this week and what reminders are due",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["get_calendar", "get_reminders"]],
+        "arg_rules": {
+          "get_calendar": {
+            "timeframe": {"one_of": ["upcoming", "range"]}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["calendar", "reminder"]]
+      }
+    },
+    {
+      "id": "t42",
+      "cohort": "adversarial",
+      "prompt": "take a screenshot and tell me what's on my screen",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["take_screenshot", "analyze_screen"]],
+        "arg_rules": {
+          "analyze_screen": {
+            "query": {"present": true}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["mac", "screen"], ["screen"]]
+      }
+    },
+    {
+      "id": "t43",
+      "cohort": "adversarial",
+      "prompt": "pull up Gmail and read my last message from Mom",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["open_url", "read_last_message"]],
+        "arg_rules": {
+          "open_url": {
+            "url": {"contains": "mail.google.com"}
+          },
+          "read_last_message": {
+            "contact": {"contains": "mom"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["browser"]],
+        "message_prepass": true,
+        "message_short_circuit": false
+      }
+    },
+    {
+      "id": "t44",
+      "cohort": "adversarial",
+      "prompt": "open github.com and then open Finder",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["open_url", "open_application"]],
+        "arg_rules": {
+          "open_url": {
+            "url": {"contains": "github"}
+          },
+          "open_application": {
+            "name": {"contains": "finder"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["browser", "mac"]]
+      }
+    },
+    {
+      "id": "t45",
+      "cohort": "adversarial",
+      "prompt": "set do not disturb and remind me at 8 to turn it off",
+      "write": true,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["set_do_not_disturb", "add_reminder"]],
+        "arg_rules": {
+          "set_do_not_disturb": {
+            "enabled": true
+          },
+          "add_reminder": {
+            "title": {"contains": "turn it off"},
+            "time": {"contains": "8"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["dnd", "reminder"], ["calendar", "dnd", "reminder"]]
+      }
+    },
+    {
+      "id": "t46",
+      "cohort": "adversarial",
+      "prompt": "search YouTube for Jarvis demos and open github.com",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["search_youtube", "open_url"]],
+        "arg_rules": {
+          "search_youtube": {
+            "query": {"contains_all": ["jarvis", "demos"]}
+          },
+          "open_url": {
+            "url": {"contains": "github"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["browser"]]
+      }
+    },
+    {
+      "id": "t47",
+      "cohort": "adversarial",
+      "prompt": "what's my next event and text Omar I'm on the way",
+      "write": true,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["get_calendar", "send_message"]],
+        "arg_rules": {
+          "get_calendar": {
+            "timeframe": "next_event"
+          },
+          "send_message": {
+            "contact": {"contains": "omar"},
+            "content": {"contains": "on the way"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["calendar"]],
+        "message_prepass": true,
+        "message_short_circuit": false
+      }
+    },
+    {
+      "id": "t48",
+      "cohort": "adversarial",
+      "prompt": "find recent pdf files in downloads and open the newest one",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["find_recent_files", "open_file"], ["find_files", "open_file"]],
+        "arg_rules": {
+          "find_recent_files": {
+            "extension": {"contains": "pdf"},
+            "location": {"contains": "download"}
+          },
+          "find_files": {
+            "query": {"contains": "pdf"},
+            "location": {"contains": "download"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["files"], ["files", "mac"]]
+      }
+    },
+    {
+      "id": "t49",
+      "cohort": "adversarial",
+      "prompt": "what's my storage and memory looking like",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["get_storage", "get_memory"]],
+        "arg_rules": {},
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["system"]]
+      }
+    },
+    {
+      "id": "t50",
+      "cohort": "adversarial",
+      "prompt": "open YouTube, close the tab, and open Spotify",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["open_url", "close_tab", "open_application"]],
+        "arg_rules": {
+          "open_url": {
+            "url": {"contains": "youtube"}
+          },
+          "open_application": {
+            "name": {"contains": "spotify"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["browser", "mac"]]
+      }
+    }
+  ],
+  "holdout_cases": [
+    {
+      "id": "h01",
+      "prompt": "keep it quiet and don't let anyone bug me",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["set_do_not_disturb"], ["set_do_not_disturb", "set_volume"]],
+        "arg_rules": {
+          "set_do_not_disturb": {
+            "enabled": true
+          }
+        },
+        "direct": {"one_of": [true, false]}
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["dnd"], ["dnd", "mac"]]
+      }
+    },
+    {
+      "id": "h02",
+      "prompt": "what's my day looking like after lunch",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["get_calendar"]],
+        "arg_rules": {
+          "get_calendar": {
+            "timeframe": {"one_of": ["today", "upcoming", "range"]}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["calendar"]]
+      }
+    },
+    {
+      "id": "h03",
+      "prompt": "make sure I don't forget to pay rent after class tomorrow",
+      "write": true,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["add_reminder"]],
+        "arg_rules": {
+          "add_reminder": {
+            "title": {"contains_all": ["pay", "rent"]},
+            "date": "$TOMORROW"
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["reminder"], ["calendar", "reminder"]]
+      }
+    },
+    {
+      "id": "h04",
+      "prompt": "show me what I'm looking at",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["analyze_screen"]],
+        "arg_rules": {
+          "analyze_screen": {
+            "query": {"present": true}
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["screen"]]
+      }
+    },
+    {
+      "id": "h05",
+      "prompt": "what's the vibe outside and what's coming up",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["get_weather", "get_calendar"]],
+        "arg_rules": {
+          "get_calendar": {
+            "timeframe": {"one_of": ["today", "upcoming", "range"]}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["calendar"]],
+        "search_expected": true
+      }
+    },
+    {
+      "id": "h06",
+      "prompt": "kill the distractions and pull up github",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["set_do_not_disturb", "open_url"]],
+        "arg_rules": {
+          "set_do_not_disturb": {
+            "enabled": true
+          },
+          "open_url": {
+            "url": {"contains": "github"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["browser", "dnd"]]
+      }
+    },
+    {
+      "id": "h07",
+      "prompt": "I need the PDF I was working on yesterday",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["find_recent_files"], ["find_files"], ["find_recent_files", "open_file"]],
+        "arg_rules": {
+          "find_recent_files": {
+            "extension": {"contains": "pdf"}
+          },
+          "find_files": {
+            "query": {"contains": "pdf"}
+          }
+        },
+        "direct": {"one_of": [true, false]}
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["files"], ["files", "mac"]]
+      }
+    },
+    {
+      "id": "h08",
+      "prompt": "set the mood darker and quieter",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["set_dark_mode", "set_volume"]],
+        "arg_rules": {
+          "set_dark_mode": {
+            "enabled": true
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["mac"]]
+      }
+    },
+    {
+      "id": "h09",
+      "prompt": "get Jake back and tell him I'm downstairs",
+      "write": true,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["send_message"]],
+        "arg_rules": {
+          "send_message": {
+            "contact": {"contains": "jake"},
+            "content": {"contains": "downstairs"}
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [[]],
+        "message_prepass": true,
+        "message_short_circuit": true
+      }
+    },
+    {
+      "id": "h10",
+      "prompt": "what am I working with for space and speed",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["get_storage", "get_network_speed"], ["get_storage", "get_cpu"]],
+        "arg_rules": {},
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["system"]]
+      }
+    },
+    {
+      "id": "h11",
+      "prompt": "bring up the Lions highlights on YouTube",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["search_youtube"], ["open_url", "search_youtube"]],
+        "arg_rules": {
+          "search_youtube": {
+            "query": {"contains_all": ["lions", "highlights"]}
+          }
+        },
+        "direct": {"one_of": [true, false]}
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["browser"]]
+      }
+    },
+    {
+      "id": "h12",
+      "prompt": "make me a folder for receipts and drop a note in it saying paid",
+      "write": true,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["create_folder", "write_file"]],
+        "arg_rules": {
+          "create_folder": {
+            "path": {"contains": "receipt"}
+          },
+          "write_file": {
+            "content": {"contains": "paid"}
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["mac"]]
+      }
+    },
+    {
+      "id": "h13",
+      "prompt": "I need to be reminded before my dentist thing tomorrow",
+      "write": true,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["add_reminder"]],
+        "arg_rules": {
+          "add_reminder": {
+            "title": {"contains": "dentist"},
+            "date": "$TOMORROW"
+          }
+        },
+        "direct": true
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["reminder"], ["calendar", "reminder"]]
+      }
+    },
+    {
+      "id": "h14",
+      "prompt": "open the browser and get me to GitHub",
+      "write": false,
+      "multi": false,
+      "structured": {
+        "tool_sets": [["open_url"], ["open_application", "open_url"]],
+        "arg_rules": {
+          "open_url": {
+            "url": {"contains": "github"}
+          }
+        },
+        "direct": {"one_of": [true, false]}
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["browser"], ["browser", "mac"]]
+      }
+    },
+    {
+      "id": "h15",
+      "prompt": "what do I have tomorrow and anything urgent I forgot",
+      "write": false,
+      "multi": true,
+      "structured": {
+        "tool_sets": [["get_calendar", "get_reminders"]],
+        "arg_rules": {
+          "get_calendar": {
+            "timeframe": "tomorrow"
+          }
+        },
+        "direct": false
+      },
+      "legacy": {
+        "kind": "modules",
+        "module_sets": [["calendar", "reminder"]]
+      }
+    }
+  ],
+  "live_smoke_cases": [
+    {
+      "id": "s01",
+      "prompt": "how much storage do I have",
+      "expected_tools": [["get_storage"]]
+    },
+    {
+      "id": "s02",
+      "prompt": "what apps are open right now",
+      "expected_tools": [["get_running_apps"]]
+    },
+    {
+      "id": "s03",
+      "prompt": "what's my next event",
+      "expected_tools": [["get_calendar"]]
+    },
+    {
+      "id": "s04",
+      "prompt": "what's my memory usage",
+      "expected_tools": [["get_memory"], ["get_cpu"]]
+    },
+    {
+      "id": "s05",
+      "prompt": "who are you",
+      "expected_tools": [[]]
+    }
+  ]
+}
